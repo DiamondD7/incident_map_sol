@@ -289,6 +289,8 @@ namespace IncidentMapAPI.Infrastructure.Persistence.Repositories
 
             }
 
+            
+
             return score;
         }
 
