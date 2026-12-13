@@ -1,8 +1,10 @@
 
 using Azure.Identity;
 using IncidentMapAPI.Application.Interfaces.Repositories;
+using IncidentMapAPI.Application.Services;
 using IncidentMapAPI.Infrastructure.Persistence;
 using IncidentMapAPI.Infrastructure.Persistence.Repositories;
+using IncidentMapAPI.Infrastructure.Persistence.Services;
 using Microsoft.EntityFrameworkCore;
 
 namespace IncidentMapAPI
@@ -27,6 +29,7 @@ namespace IncidentMapAPI
             });
 
 
+
             var keyVaultUri = new Uri("https://hotspots-kv.vault.azure.net/");
 
             builder.Configuration.AddAzureKeyVault(
@@ -42,6 +45,8 @@ namespace IncidentMapAPI
 
             builder.Services.AddScoped<IIncidentRepository, IncidentRepository>();
             builder.Services.AddScoped<IPromotionRepository, PromotionRepository>();
+            builder.Services.AddScoped<IBdayPromotionRepository, BdayPromotionRepository>();
+            builder.Services.AddScoped<IBdayPromotionService, BdayPromotionService>();
 
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();

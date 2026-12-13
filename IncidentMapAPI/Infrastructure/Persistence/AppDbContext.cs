@@ -15,5 +15,6 @@ namespace IncidentMapAPI.Infrastructure.Persistence
 
         public DbSet<PromotionImages> PromotionImagesTable { get; set; }
         public DbSet<Deals> DealsTable { get; set; }
+        public DbSet<BdayPromotion> BdayPromotionTable { get; set; }
     }
 }
